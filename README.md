@@ -1,72 +1,70 @@
-# TalentBridge - Intelligent Resume and Job Matching Platform
+# TalentBridge
 
-TalentBridge is a full-stack AI-powered application that compares resumes with job descriptions and generates compatibility reports.
+**Intelligent Resume & Job Matching Platform**
+
+TalentBridge compares a candidate's resume with a job description, identifies skill gaps and provides evidence-based AI explanations through a full-stack web interface.
 
 ## Features
 
-- Resume and job description text input
-- Matched and missing skill identification
-- Semantic similarity using MiniLM embeddings
-- Weighted compatibility scoring
-- RAG-based AI explanations using Groq
-- PostgreSQL database persistence
-- Docker Compose deployment
-- Local Kubernetes deployment
-
-## Technology Stack
-
-- Frontend: Angular, TypeScript, Nginx
-- Backend: Java, Spring Boot, REST API
-- Database: PostgreSQL
-- AI: LangChain4j, MiniLM, Groq GPT-OSS-20B
-- DevOps: Docker, Docker Compose, Kubernetes
+- Resume and job description text input or PDF/TXT upload
+- Matched and missing skills from a predefined vocabulary
+- Semantic similarity using MiniLM embeddings and cosine similarity
+- Weighted compatibility score and retrieval-augmented explanations
+- PostgreSQL persistence for resumes, jobs and match analyses
 
 ## Architecture
 
-Angular -> Spring Boot REST API -> Service Layer -> PostgreSQL
+```text
+Angular / Nginx → Spring Boot REST API → PostgreSQL
+                         ↓
+              MiniLM → cosine similarity
+                         ↓
+              Retrieved evidence → Groq LLM
+```
 
-The backend uses embeddings and cosine similarity to retrieve relevant resume evidence and generate AI-powered explanations.
+| Layer | Technology |
+|---|---|
+| Frontend | Angular, TypeScript, Nginx |
+| Backend | Java, Spring Boot, Spring Data JPA |
+| Database | PostgreSQL |
+| AI | LangChain4j, all-MiniLM-L6-v2, Groq GPT-OSS-20B |
+| Document processing | Apache PDFBox |
+| Deployment | Docker Compose, Kubernetes |
 
-## Compatibility Score
+## Matching workflow
 
-Final score = 60% keyword matching + 40% semantic similarity.
+1. Extract text from uploaded files or accept manually entered text.
+2. Identify skills and compare resume and job requirements.
+3. Generate embeddings and compute semantic similarity.
+4. Retrieve relevant resume excerpts and generate an explanation grounded in the evidence.
+5. Persist the analysis and display the results.
 
-This is a heuristic score, not a validated hiring prediction.
+The compatibility score combines 60% keyword coverage and 40% semantic similarity. It is a heuristic, not a validated hiring prediction.
 
-## Run Using Docker
+## Getting started
 
-Set GROQ_API_KEY as an environment variable.
+Prerequisites: Docker Desktop with Compose, and a Groq API key. Set `GROQ_API_KEY` in your shell environment; never commit the key.
 
-Run:
+```sh
+docker compose up --build -d
+```
 
-    docker compose up --build -d
+Open http://localhost:4200.
 
-Open http://localhost:4200
+For local Kubernetes, build the images using Compose, create the `talentbridge-secrets` secret with `DB_PASSWORD` and `GROQ_API_KEY`, then apply the manifests:
 
-## Kubernetes
-
-Kubernetes manifests are available in k8s/deployment.yaml.
-
-Create the talentbridge-secrets Secret with DB_PASSWORD and GROQ_API_KEY before applying the manifests.
-
-    kubectl apply -f k8s/deployment.yaml
-    kubectl port-forward service/frontend 4200:80
-
-## Testing
-
-Sample end-to-end functionality tested successfully using Docker Compose and local Kubernetes.
+```sh
+kubectl apply -f k8s/deployment.yaml
+kubectl port-forward service/frontend 4200:80
+```
 
 ## Limitations
 
-- Text input only
-- Predefined skill vocabulary
-- AI explanations may contain inaccuracies
-- No authentication
-- Local demonstration, not production-ready
+- Text-based PDF and TXT only; no OCR. Backend upload limit is 5 MB; reverse-proxy limits may be lower.
+- Skill extraction uses a predefined vocabulary.
+- Generated explanations may contain inaccuracies.
+- No authentication; intended for local demonstration, not production hiring.
 
 ## Author
 
-Ishwari Dekhane
-
-### File Upload
-Supports PDF and TXT uploads for resumes and job descriptions using Apache PDFBox. Maximum file size: 5 MB. Scanned PDFs are not supported.
+Ishwari Dekhane — B.Tech Computer Science & Engineering (AI & Analytics).
