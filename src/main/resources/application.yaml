@@ -1,0 +1,16 @@
+spring:
+  application:
+    name: talentbridge
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/talentbridge
+    username: postgres
+    password: ${DB_PASSWORD:talentbridge123}
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+
+server:
+  port: 8080
