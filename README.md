@@ -67,3 +67,6 @@ Sample end-to-end functionality tested successfully using Docker Compose and loc
 ## Author
 
 Ishwari Dekhane
+
+### File Upload
+Supports PDF and TXT uploads for resumes and job descriptions using Apache PDFBox. Maximum file size: 5 MB. Scanned PDFs are not supported.

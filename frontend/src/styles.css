@@ -198,3 +198,20 @@ footer {
   .score { font-size: 30px; }
   .actions { flex-wrap: wrap; }
 }
+
+.upload-label {
+    display: block;
+    margin: 10px 0 18px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #0f766e;
+}
+
+.upload-label input {
+    display: block;
+    margin-top: 8px;
+    padding: 8px;
+    max-width: 100%;
+    font-size: 13px;
+    cursor: pointer;
+}

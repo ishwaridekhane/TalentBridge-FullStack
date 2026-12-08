@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+﻿import { Component, signal } from '@angular/core';
 import { bootstrapApplication } from '@angular/platform-browser';
 import { FormsModule } from '@angular/forms';
 
@@ -26,9 +26,9 @@ import { FormsModule } from '@angular/forms';
           <input [(ngModel)]="candidateName" placeholder="Enter candidate name">
 
           <label>Resume Content</label>
-          <textarea [(ngModel)]="resumeText"
+          <textarea #uploadText0 [(ngModel)]="resumeText"
             placeholder="Paste resume, experience and skills here...">
-          </textarea>
+          </textarea><label class="upload-label">Upload PDF or TXT<input type="file" accept=".pdf,.txt" (change)="uploadDocument($event, uploadText0)"></label>
         </section>
 
         <section class="panel">
@@ -37,9 +37,9 @@ import { FormsModule } from '@angular/forms';
           <input [(ngModel)]="jobTitle" placeholder="Enter job title">
 
           <label>Job Requirements</label>
-          <textarea [(ngModel)]="jobText"
+          <textarea #uploadText1 [(ngModel)]="jobText"
             placeholder="Paste job description here...">
-          </textarea>
+          </textarea><label class="upload-label">Upload PDF or TXT<input type="file" accept=".pdf,.txt" (change)="uploadDocument($event, uploadText1)"></label>
         </section>
       </div>
 
@@ -100,6 +100,41 @@ import { FormsModule } from '@angular/forms';
   `
 })
 class App {
+
+  async uploadDocument(event: Event, target: HTMLTextAreaElement) {
+    const input = event.target as HTMLInputElement;
+    const file = input.files?.[0];
+    if (!file) return;
+
+    if (file.size > 5 * 1024 * 1024) {
+      alert('Please select a file under 5 MB.');
+      input.value = '';
+      return;
+    }
+
+    const data = new FormData();
+    data.append('file', file);
+
+    try {
+      const response = await fetch('/api/extract', {
+        method: 'POST',
+        body: data
+      });
+
+      if (!response.ok) {
+        throw new Error('Unable to extract text. Use a readable PDF or TXT file.');
+      }
+
+      const result = await response.json();
+      target.value = result.text;
+      target.dispatchEvent(new Event('input', { bubbles: true }));
+    } catch (error) {
+      alert(error instanceof Error ? error.message : 'Upload failed.');
+    } finally {
+      input.value = '';
+    }
+  }
+
   candidateName = '';
   resumeText = '';
   jobTitle = '';
@@ -173,3 +208,4 @@ class App {
 }
 
 bootstrapApplication(App).catch(console.error);
+
