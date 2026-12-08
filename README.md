@@ -41,6 +41,10 @@ Angular / Nginx → Spring Boot REST API → PostgreSQL
 
 The compatibility score combines 60% keyword coverage and 40% semantic similarity. It is a heuristic, not a validated hiring prediction.
 
+## Usage notes
+
+Supports text-based PDF and TXT files. The backend accepts uploads up to 5 MB.
+
 ## Getting started
 
 Prerequisites: Docker Desktop with Compose, and a Groq API key. Set `GROQ_API_KEY` in your shell environment; never commit the key.
@@ -57,13 +61,6 @@ For local Kubernetes, build the images using Compose, create the `talentbridge-s
 kubectl apply -f k8s/deployment.yaml
 kubectl port-forward service/frontend 4200:80
 ```
-
-## Limitations
-
-- Text-based PDF and TXT only; no OCR. Backend upload limit is 5 MB; reverse-proxy limits may be lower.
-- Skill extraction uses a predefined vocabulary.
-- Generated explanations may contain inaccuracies.
-- No authentication; intended for local demonstration, not production hiring.
 
 ## Author
 
